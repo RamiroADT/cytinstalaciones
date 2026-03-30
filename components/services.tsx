@@ -1,47 +1,39 @@
+import Image from "next/image"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { 
-  Camera, 
-  Monitor, 
-  Zap, 
-  Droplets, 
-  Flame, 
-  CloudRain, 
-  Wifi 
-} from "lucide-react"
 
 const services = [
   {
-    icon: Camera,
+    image: "/images/service-cameras.jpg",
     title: "Cámaras de Seguridad",
     description: "Instalación profesional de sistemas de videovigilancia para hogares y comercios. Equipos de alta resolución con visión nocturna.",
   },
   {
-    icon: Monitor,
+    image: "/images/service-monitoring.jpg",
     title: "Monitoreo a Distancia",
     description: "Acceso remoto a sus cámaras desde cualquier dispositivo. Configure alertas y visualice en tiempo real desde su celular.",
   },
   {
-    icon: Zap,
+    image: "/images/service-electricity.jpg",
     title: "Electricidad",
     description: "Instalaciones eléctricas completas, tableros, cableado, iluminación y solución de fallas. Trabajo con normas de seguridad.",
   },
   {
-    icon: Droplets,
+    image: "/images/service-water.jpg",
     title: "Agua",
     description: "Instalación y reparación de cañerías, tanques, bombas, grifería y sistemas de agua fría y caliente.",
   },
   {
-    icon: Flame,
+    image: "/images/service-gas.jpg",
     title: "Gas",
     description: "Instalaciones de gas natural y envasado. Conexión de artefactos, detección de pérdidas y certificaciones.",
   },
   {
-    icon: CloudRain,
+    image: "/images/service-drainage.jpg",
     title: "Pluviales y Cloacales",
     description: "Desagües pluviales y cloacales, destapaciones, mantenimiento de cámaras sépticas y sistemas de drenaje.",
   },
   {
-    icon: Wifi,
+    image: "/images/service-network.jpg",
     title: "Redes de Datos / Wi-Fi",
     description: "Cableado estructurado, instalación de routers, extensores de señal y configuración de redes para hogares y oficinas.",
   },
@@ -65,15 +57,22 @@ export function Services() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <Card 
-              key={index} 
-              className="group hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/30"
+            <Card
+              key={index}
+              className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/30 p-0"
             >
-              <CardHeader>
-                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
-                  <service.icon className="h-7 w-7" />
-                </div>
-                <CardTitle className="mt-4 text-xl">{service.title}</CardTitle>
+              {/* Service image */}
+              <div className="relative h-48 w-full overflow-hidden">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors duration-300" />
+              </div>
+              <CardHeader className="pt-5">
+                <CardTitle className="text-xl">{service.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription className="text-base leading-relaxed">
@@ -89,8 +88,8 @@ export function Services() {
           <p className="text-muted-foreground mb-4">
             ¿No encuentra el servicio que necesita? Contáctenos para consultar.
           </p>
-          <a 
-            href="#contacto" 
+          <a
+            href="#contacto"
             className="inline-flex items-center text-primary font-medium hover:underline"
           >
             Ir al formulario de contacto →
