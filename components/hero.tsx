@@ -9,13 +9,13 @@ export function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero-banner.jpg"
-          alt="Técnicos de C & T Instalaciones trabajando en instalaciones eléctricas y de seguridad"
+          alt="Casa moderna con instalaciones profesionales en La Plata"
           fill
           className="object-cover object-center"
           priority
         />
-        {/* Dark overlay with blue tint for readability */}
-        <div className="absolute inset-0 bg-primary/80" />
+        {/* Soft overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/50" />
       </div>
 
       <div className="container relative mx-auto px-4 py-24 lg:py-36">
