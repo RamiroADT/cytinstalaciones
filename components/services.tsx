@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
 const services = [
   {
@@ -40,10 +43,12 @@ const services = [
 ]
 
 export function Services() {
+  const { ref, isVisible } = useScrollAnimation(0.1)
+
   return (
-    <section id="servicios" className="py-20 lg:py-28 bg-background">
+    <section id="servicios" ref={ref} className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center mb-16">
+        <div className={`mx-auto max-w-2xl text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <span className="text-sm font-semibold uppercase tracking-wider text-primary">
             Nuestros Servicios
           </span>
@@ -59,7 +64,12 @@ export function Services() {
           {services.map((service, index) => (
             <Card
               key={index}
-              className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/30 p-0"
+              className={`group overflow-hidden hover:shadow-lg transition-all duration-500 border-border/50 hover:border-primary/30 p-0 ${
+                isVisible 
+                  ? "opacity-100 translate-y-0" 
+                  : "opacity-0 translate-y-10"
+              }`}
+              style={{ transitionDelay: isVisible ? `${index * 100}ms` : "0ms" }}
             >
               {/* Service image */}
               <div className="relative h-48 w-full overflow-hidden">
@@ -84,7 +94,7 @@ export function Services() {
         </div>
 
         {/* Additional CTA */}
-        <div className="mt-16 text-center">
+        <div className={`mt-16 text-center transition-all duration-700 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <p className="text-muted-foreground mb-4">
             ¿No encuentra el servicio que necesita? Contáctenos para consultar.
           </p>

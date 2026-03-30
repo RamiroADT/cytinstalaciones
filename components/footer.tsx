@@ -1,15 +1,26 @@
-import { Phone, Mail, MapPin, Wrench } from "lucide-react"
+"use client"
+
+import Image from "next/image"
+import { Phone, Mail, MapPin } from "lucide-react"
+import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
 export function Footer() {
+  const { ref, isVisible } = useScrollAnimation(0.1)
+
   return (
-    <footer className="bg-foreground text-background py-12">
-      <div className="container mx-auto px-4">
+    <footer ref={ref} className="bg-foreground text-background py-12">
+      <div className={`container mx-auto px-4 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-                <Wrench className="h-6 w-6 text-primary-foreground" />
+            <div className="flex items-center gap-3 mb-4">
+              <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="C & T Instalaciones logo"
+                  fill
+                  className="object-cover"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="text-lg font-bold">C & T Instalaciones</span>

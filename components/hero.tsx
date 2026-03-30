@@ -1,8 +1,17 @@
+"use client"
+
 import Image from "next/image"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Phone, ArrowRight, Shield, Clock, Award } from "lucide-react"
 
 export function Hero() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    setIsVisible(true)
+  }, [])
+
   return (
     <section id="inicio" className="relative overflow-hidden min-h-[600px] lg:min-h-[700px]">
       {/* Full-bleed background image */}
@@ -20,21 +29,21 @@ export function Hero() {
 
       <div className="container relative mx-auto px-4 py-24 lg:py-36">
         <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 px-4 py-2 text-sm font-medium text-primary-foreground mb-6">
+          <span className={`inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 px-4 py-2 text-sm font-medium text-primary-foreground mb-6 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}>
             <Shield className="h-4 w-4" />
             Más de 15 años de experiencia
           </span>
 
-          <h1 className="text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl text-balance">
+          <h1 className={`text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl text-balance transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
             Servicios Integrales de Instalaciones en La Plata
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-primary-foreground/85 max-w-2xl mx-auto text-pretty">
+          <p className={`mt-6 text-lg leading-relaxed text-primary-foreground/85 max-w-2xl mx-auto text-pretty transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
             Soluciones profesionales en electricidad, cámaras de seguridad, agua, gas, cloacales y redes de datos.
             Atención personalizada para hogares y comercios.
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className={`mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
             <Button size="lg" variant="secondary" className="w-full sm:w-auto text-base" asChild>
               <a href="#contacto">
                 Solicitar presupuesto
@@ -50,7 +59,7 @@ export function Hero() {
           </div>
 
           {/* Trust indicators */}
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 border-t border-primary-foreground/20">
+          <div className={`mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 border-t border-primary-foreground/20 transition-all duration-700 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
             <div className="flex flex-col items-center gap-2">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-foreground/10">
                 <Shield className="h-6 w-6 text-primary-foreground" />

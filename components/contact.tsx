@@ -5,26 +5,51 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Phone, Mail, Clock, MapPin, User, Send, CheckCircle } from "lucide-react"
+import { Phone, Mail, Clock, MapPin, User, MessageCircle } from "lucide-react"
+import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
 export function Contact() {
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    service: "",
+    message: "",
+  })
+  const { ref, isVisible } = useScrollAnimation(0.1)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setIsSubmitting(true)
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    // Build WhatsApp message with form data
+    const whatsappMessage = `Hola, me comunico desde la web de C & T Instalaciones.
+
+*Datos de contacto:*
+- Nombre: ${formData.name}
+- Teléfono: ${formData.phone}
+${formData.email ? `- Email: ${formData.email}` : ""}
+
+*Servicio requerido:* ${formData.service}
+
+*Descripción del trabajo:*
+${formData.message}`
+
+    // Encode message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage)
+    const whatsappUrl = `https://wa.me/542215378968?text=${encodedMessage}`
     
-    setIsSubmitting(false)
-    setIsSubmitted(true)
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, "_blank")
   }
 
   return (
-    <section id="contacto" className="py-20 lg:py-28 bg-muted/50">
-      <div className="container mx-auto px-4">
+    <section id="contacto" ref={ref} className="py-20 lg:py-28 bg-muted/50">
+      <div className={`container mx-auto px-4 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
         <div className="mx-auto max-w-2xl text-center mb-16">
           <span className="text-sm font-semibold uppercase tracking-wider text-primary">
             Contacto
@@ -33,14 +58,14 @@ export function Contact() {
             Solicite su presupuesto sin compromiso
           </h2>
           <p className="mt-4 text-lg text-muted-foreground text-pretty">
-            Complete el formulario o comuníquese directamente con nosotros. Le responderemos a la brevedad.
+            Complete el formulario y envíenos su consulta directamente por WhatsApp.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Contact Information */}
           <div className="space-y-6">
-            <Card className="border-border/50">
+            <Card className={`border-border/50 transition-all duration-500 delay-100 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <User className="h-5 w-5 text-primary" />
@@ -53,7 +78,7 @@ export function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/50">
+            <Card className={`border-border/50 transition-all duration-500 delay-200 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-primary" />
@@ -71,7 +96,7 @@ export function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/50">
+            <Card className={`border-border/50 transition-all duration-500 delay-300 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-primary" />
@@ -88,7 +113,7 @@ export function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/50">
+            <Card className={`border-border/50 transition-all duration-500 delay-400 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Clock className="h-5 w-5 text-primary" />
@@ -101,7 +126,7 @@ export function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/50">
+            <Card className={`border-border/50 transition-all duration-500 delay-500 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <MapPin className="h-5 w-5 text-primary" />
@@ -116,107 +141,87 @@ export function Contact() {
           </div>
 
           {/* Contact Form */}
-          <Card className="border-border/50 h-fit">
+          <Card className={`border-border/50 h-fit transition-all duration-500 delay-200 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}>
             <CardHeader>
-              <CardTitle>Envíenos un mensaje</CardTitle>
+              <CardTitle>Envíenos un mensaje por WhatsApp</CardTitle>
               <CardDescription>
-                Cuéntenos qué servicio necesita y le responderemos lo antes posible.
+                Complete el formulario y al enviar se abrirá WhatsApp con su mensaje listo.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {isSubmitted ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
-                    <CheckCircle className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2">
-                    ¡Mensaje enviado!
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Gracias por contactarnos. Le responderemos a la brevedad.
-                  </p>
-                  <Button 
-                    variant="outline" 
-                    className="mt-6"
-                    onClick={() => setIsSubmitted(false)}
-                  >
-                    Enviar otro mensaje
-                  </Button>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <label htmlFor="name" className="text-sm font-medium text-foreground">
+                    Nombre completo
+                  </label>
+                  <Input 
+                    id="name" 
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Ingrese su nombre" 
+                    required 
+                  />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium text-foreground">
-                      Nombre completo
-                    </label>
-                    <Input 
-                      id="name" 
-                      name="name"
-                      placeholder="Ingrese su nombre" 
-                      required 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="phone" className="text-sm font-medium text-foreground">
-                      Teléfono
-                    </label>
-                    <Input 
-                      id="phone" 
-                      name="phone"
-                      type="tel"
-                      placeholder="Ej: 221-1234567" 
-                      required 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium text-foreground">
-                      Email (opcional)
-                    </label>
-                    <Input 
-                      id="email" 
-                      name="email"
-                      type="email"
-                      placeholder="su@email.com" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="service" className="text-sm font-medium text-foreground">
-                      Servicio requerido
-                    </label>
-                    <Input 
-                      id="service" 
-                      name="service"
-                      placeholder="Ej: Instalación de cámaras de seguridad" 
-                      required 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium text-foreground">
-                      Descripción del trabajo
-                    </label>
-                    <Textarea 
-                      id="message" 
-                      name="message"
-                      placeholder="Describa brevemente el trabajo que necesita realizar..."
-                      rows={4}
-                      required 
-                    />
-                  </div>
-                  <Button type="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? (
-                      <>
-                        <span className="animate-spin mr-2">⏳</span>
-                        Enviando...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="mr-2 h-4 w-4" />
-                        Enviar mensaje
-                      </>
-                    )}
-                  </Button>
-                </form>
-              )}
+                <div className="space-y-2">
+                  <label htmlFor="phone" className="text-sm font-medium text-foreground">
+                    Teléfono
+                  </label>
+                  <Input 
+                    id="phone" 
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="Ej: 221-1234567" 
+                    required 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="email" className="text-sm font-medium text-foreground">
+                    Email (opcional)
+                  </label>
+                  <Input 
+                    id="email" 
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="su@email.com" 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="service" className="text-sm font-medium text-foreground">
+                    Servicio requerido
+                  </label>
+                  <Input 
+                    id="service" 
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    placeholder="Ej: Instalación de cámaras de seguridad" 
+                    required 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="message" className="text-sm font-medium text-foreground">
+                    Descripción del trabajo
+                  </label>
+                  <Textarea 
+                    id="message" 
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Describa brevemente el trabajo que necesita realizar..."
+                    rows={4}
+                    required 
+                  />
+                </div>
+                <Button type="submit" className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white">
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Enviar por WhatsApp
+                </Button>
+              </form>
             </CardContent>
           </Card>
         </div>
