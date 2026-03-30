@@ -11,23 +11,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      {/* Top bar */}
-      <div className="hidden md:block bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 py-2 flex items-center justify-between text-sm">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4" />
-              Lun - Dom: 08:00 a 20:00 hs
-            </span>
-            <span className="flex items-center gap-2">
-              <Phone className="h-4 w-4" />
-              221-5378968
-            </span>
-          </div>
-          <span>La Plata y alrededores</span>
-        </div>
-      </div>
-
       {/* Main navigation */}
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
