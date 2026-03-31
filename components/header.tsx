@@ -14,16 +14,15 @@ export function Header() {
       {/* Main navigation */}
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg">
-              <Image
-                src="/images/logo.jpg"
-                alt="C & T Instalaciones logo"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
+          <Link href="/" className="flex items-center gap-2">
+            <Image
+              src="/images/logo.png"
+              alt="C & T Instalaciones logo"
+              width={64}
+              height={64}
+              className="flex-shrink-0 object-contain"
+              priority
+            />
             <div className="flex flex-col">
               <span className="text-xl font-bold text-foreground leading-tight">C & T Instalaciones</span>
               <span className="text-xs text-muted-foreground">Servicios Integrales</span>

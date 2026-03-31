@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Phone, ArrowRight, Shield, Clock, Award } from "lucide-react"
 
+
 export function Hero() {
   const [isVisible, setIsVisible] = useState(false)
 
@@ -29,10 +30,16 @@ export function Hero() {
 
       <div className="container relative mx-auto px-4 py-24 lg:py-36">
         <div className="mx-auto max-w-4xl text-center">
-          <span className={`inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 border border-primary-foreground/20 px-4 py-2 text-sm font-medium text-primary-foreground mb-6 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}>
-            <Shield className="h-4 w-4" />
-            Más de 15 años de experiencia
-          </span>
+          <div className={`flex justify-center mb-6 transition-all duration-700 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}`}>
+            <Image
+              src="/images/logo.png"
+              alt="C & T Instalaciones"
+              width={160}
+              height={160}
+              className="drop-shadow-2xl object-contain"
+              priority
+            />
+          </div>
 
           <h1 className={`text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl text-balance transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
             Servicios Integrales de Instalaciones en La Plata
