@@ -24,8 +24,11 @@ export function Hero() {
           className="object-cover object-center"
           priority
         />
-        {/* Soft overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/50" />
+        {/* Radial overlay - lighter in center, darker at edges for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/60" />
+        <div className="absolute inset-0 bg-radial-gradient-to-edges" style={{
+          backgroundImage: 'radial-gradient(circle at center top, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%)'
+        }} />
       </div>
 
       <div className="container relative mx-auto px-4 py-24 lg:py-36">
@@ -36,7 +39,7 @@ export function Hero() {
               alt="C & T Instalaciones"
               width={160}
               height={160}
-              className="drop-shadow-2xl object-contain"
+              className="drop-shadow-[0_0_30px_rgba(0,0,0,0.8)] object-contain"
               priority
             />
           </div>
