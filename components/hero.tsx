@@ -63,7 +63,7 @@ export function Hero() {
             <Button size="lg" variant="outline" className="w-full sm:w-auto text-base bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" asChild>
               <a href="tel:+542215378968">
                 <Phone className="mr-2 h-5 w-5" />
-                221-5378968
+                221-537-8968
               </a>
             </Button>
           </div>

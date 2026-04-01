@@ -90,7 +90,7 @@ ${formData.message}`
                   href="tel:+542215378968" 
                   className="text-lg font-semibold text-primary hover:underline"
                 >
-                  221-5378968
+                  221-537-8968
                 </a>
                 <p className="text-muted-foreground">WhatsApp disponible</p>
               </CardContent>
