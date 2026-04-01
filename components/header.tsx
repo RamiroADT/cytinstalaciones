@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X, Phone, Clock } from "lucide-react"
+import { Menu, X, MessageCircle, Clock, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
@@ -41,9 +41,9 @@ export function Header() {
               Contacto
             </Link>
             <Button asChild>
-              <a href="tel:+542215378968">
-                <Phone className="mr-2 h-4 w-4" />
-                Llamar ahora
+              <a href="https://wa.me/542215378968?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 h-4 w-4" />
+                Escribinos ahora
               </a>
             </Button>
           </div>
@@ -78,13 +78,13 @@ export function Header() {
                 </span>
                 <span className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone className="h-4 w-4" />
-                  221-5378968
+                  221-537-8968 / 221-5378968 / 221-612-6943
                 </span>
               </div>
               <Button asChild className="w-full">
-                <a href="tel:+542215378968">
-                  <Phone className="mr-2 h-4 w-4" />
-                  Llamar ahora
+                <a href="https://wa.me/542215378968?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Escribinos ahora
                 </a>
               </Button>
             </div>
