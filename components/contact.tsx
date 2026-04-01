@@ -86,12 +86,20 @@ ${formData.message}`
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <a 
-                  href="tel:+542215378968" 
-                  className="text-lg font-semibold text-primary hover:underline"
-                >
-                  221-537-8968
-                </a>
+                <div className="space-y-2">
+                  <a 
+                    href="tel:+542215378968" 
+                    className="block text-lg font-semibold text-primary hover:underline"
+                  >
+                    221-537-8968
+                  </a>
+                  <a 
+                    href="tel:+542215378968" 
+                    className="block text-lg font-semibold text-primary hover:underline"
+                  >
+                    221-5378968
+                  </a>
+                </div>
                 <p className="text-muted-foreground">WhatsApp disponible</p>
               </CardContent>
             </Card>
