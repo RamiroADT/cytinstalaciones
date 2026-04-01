@@ -14,14 +14,13 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg">
-                <Image
-                  src="/images/logo.jpg"
-                  alt="C & T Instalaciones logo"
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <Image
+                src="/images/logo.png"
+                alt="C & T Instalaciones logo"
+                width={40}
+                height={40}
+                className="flex-shrink-0 object-contain"
+              />
               <div className="flex flex-col">
                 <span className="text-lg font-bold">C & T Instalaciones</span>
                 <span className="text-xs text-background/70">Servicios Integrales</span>
@@ -53,9 +52,6 @@ export function Footer() {
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
                 <div className="flex flex-col gap-1">
-                  <a href="tel:+542215378968" className="hover:text-background transition-colors">
-                    221-537-8968
-                  </a>
                   <a href="tel:+542215378968" className="hover:text-background transition-colors">
                     221-5378968
                   </a>
