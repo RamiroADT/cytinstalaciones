@@ -78,7 +78,7 @@ export function Header() {
                 </span>
                 <span className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone className="h-4 w-4" />
-                  221-537-8968 / 221-5378968
+                  221-537-8968 / 221-5378968 / 221-612-6943
                 </span>
               </div>
               <Button asChild className="w-full">
